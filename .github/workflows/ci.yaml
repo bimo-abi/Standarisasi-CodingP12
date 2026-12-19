@@ -1,0 +1,37 @@
+name: CI - Code Quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: pcov
+          tools: composer
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress
+
+      - name: Lint (PHPStan)
+        run: composer run lint
+
+      - name: Format check (PHP_CodeSniffer)
+        run: composer run format:check
+
+      - name: Run tests with coverage
+        run: composer run test:coverage
+
+      - name: Enforce coverage threshold
+        run: php scripts/check-coverage.php 50
