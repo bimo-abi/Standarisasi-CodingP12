@@ -21,4 +21,9 @@ class MathHelper
         $x = 1;
         return $a + $b;
     }
+
+        public static function kurang(int $a, int $b): int
+    {
+        return $a - $b;
+    }
 }
