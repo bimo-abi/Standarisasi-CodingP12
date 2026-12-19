@@ -19,4 +19,10 @@ class MathHelperTest extends TestCase
         // Assert
         $this->assertSame(3, $result);
     }
+
+        #[Test]
+    public function shouldReturnDifferenceWhenTwoNumbersGiven(): void
+    {
+        $this->assertSame(2, MathHelper::kurang(5, 3));
+    }
 }
