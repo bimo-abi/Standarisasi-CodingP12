@@ -1,0 +1,15 @@
+#!/bin/sh
+
+echo "Pre-commit: memeriksa standar kode PHP (PSR-12)..."
+
+php vendor/bin/phpcs --standard=PSR12 src tests
+if [ $? -ne 0 ]; then
+    echo ""
+    echo "COMMIT DITOLAK: kode belum sesuai standar."
+    echo "Perbaiki dengan: composer run format"
+    echo "Lalu stage ulang file dan commit lagi."
+    exit 1
+fi
+
+echo "Pre-commit: lulus."
+exit 0
