@@ -22,7 +22,7 @@ class MathHelper
         return $a + $b;
     }
 
-        public static function kurang(int $a, int $b): int
+    public static function kurang(int $a, int $b): int
     {
         return $a - $b;
     }
