@@ -34,4 +34,4 @@ jobs:
         run: composer run test:coverage
 
       - name: Enforce coverage threshold
-        run: php scripts/check-coverage.php 50
+        run: php scripts/check-coverage.php 80
